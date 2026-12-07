@@ -38,3 +38,10 @@ test("score drops with severity and reports line numbers", () => {
   assert.equal(r.score, 90);
   assert.equal(r.issues[0].line, 2);
 });
+
+test("iframes need a non-empty title", () => {
+  assert.deepEqual(rules('<iframe src="map.html"></iframe>'), ["frame-title"]);
+  assert.deepEqual(rules('<iframe title=""></iframe>'), ["frame-title"]);
+  assert.deepEqual(rules('<iframe title="   "></iframe>'), ["frame-title"]);
+  assert.deepEqual(rules('<iframe title="Location map"></iframe>'), []);
+});
