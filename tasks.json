@@ -1,0 +1,955 @@
+{
+  "_comment": "QAPath task board. Each task becomes a GitHub issue; mark status 'done' in the PR that ships it.",
+  "features": [
+    {
+      "id": "gen",
+      "track": "ai",
+      "name": "Test design tools",
+      "module": "qapath/stories.js",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 11l3 3 8-8\"/><path d=\"M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9\"/></svg>",
+      "summary": "Turns user stories into happy, negative, boundary, security and accessibility test cases, plus a regex tester for test data and log checks."
+    },
+    {
+      "id": "api",
+      "track": "web",
+      "name": "API testing toolkit",
+      "module": "qapath/schema.js",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3H6a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2\"/><path d=\"M16 3h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2\"/></svg>",
+      "summary": "Contract, schema and regression helpers for REST endpoints, starting with a dependency-free JSON Schema validator with readable errors."
+    },
+    {
+      "id": "a11y",
+      "track": "web",
+      "name": "Accessibility testing tool",
+      "module": "qapath/a11y.js",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"4.5\" r=\"1.5\"/><path d=\"M5 8l7 1.5L19 8M12 9.5V14l-3 6M12 14l3 6\"/></svg>",
+      "summary": "Automated accessibility sweeps mapped to WCAG 2.2, with reports a product manager can read and a developer can act on."
+    },
+    {
+      "id": "fw",
+      "track": "web",
+      "name": "Testing framework",
+      "module": "README.md",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 9l3 3-3 3M13 15h4\"/></svg>",
+      "summary": "An opinionated Playwright + Vitest setup for Next.js and Vite apps: fixtures, page objects, reporters and a local verify script."
+    },
+    {
+      "id": "perf",
+      "track": "web",
+      "name": "Performance benchmark suite",
+      "module": "README.md",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 14l4-4\"/><path d=\"M3.3 19a10 10 0 1 1 17.4 0\"/></svg>",
+      "summary": "Reproducible k6 load tests and Core Web Vitals budgets, so a slow release is caught before users notice."
+    },
+    {
+      "id": "site",
+      "track": "content",
+      "name": "Site, docs & community",
+      "module": "site/",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z\"/><path d=\"M8 7h8M8 11h6\"/></svg>",
+      "summary": "This live site, the guides that teach testing through the toolkit, and the task board you are reading now."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "QA-001",
+      "title": "Recognise more input kinds in the story parser",
+      "body": "`INPUTS` in `qapath/stories.js` knows email, password, amount, date, file, search and name fields. Stories about phone numbers, postcodes, URLs and card numbers get no negative cases today. Add these kinds with three realistic bad values each.\n\n**Acceptance criteria**\n- Four new entries in `INPUTS`, each with a word regex and three bad values\n- A test per kind in `test/stories.test.js` asserting the negative cases appear\n- No existing test changes behaviour",
+      "level": "good-first-issue",
+      "track": "ai",
+      "feature": "gen",
+      "status": "open"
+    },
+    {
+      "id": "QA-002",
+      "title": "Download the Playwright spec as a file",
+      "body": "The test case generator shows the spec in a code block with a copy button. Add a Download button that saves it as `<story-slug>.spec.ts` so testers can drop it straight into a project.\n\n**Acceptance criteria**\n- Button next to Copy spec creates a Blob download\n- File name is derived from the story goal, lower-case and hyphenated\n- Works in Chrome, Firefox and Safari",
+      "level": "good-first-issue",
+      "track": "web",
+      "feature": "gen",
+      "status": "open"
+    },
+    {
+      "id": "QA-003",
+      "title": "Support 'must not' and 'cannot' criteria",
+      "body": "Criteria such as 'A guest cannot see the admin menu' are currently treated like positive requirements. Detect negative phrasing (cannot, must not, should not, never) and generate a case that proves the forbidden thing does not happen.\n\n**Acceptance criteria**\n- Negative-phrased criteria produce a case of kind `negative` with an expectation phrased as absence\n- At least five phrasings covered by tests\n- The happy-path case is still generated for positive criteria",
+      "level": "good-first-issue",
+      "track": "ai",
+      "feature": "gen",
+      "status": "open"
+    },
+    {
+      "id": "QA-004",
+      "title": "Export cases as CSV for test management tools",
+      "body": "Many teams track manual cases in spreadsheets or tools that import CSV. Add `toCsv(cases)` to `qapath/stories.js` with columns id, kind, priority, title, steps and expected, and a matching download in the demo.\n\n**Acceptance criteria**\n- RFC 4180 compliant quoting for commas, quotes and newlines\n- Steps are joined with numbered line breaks inside one cell\n- Unit tests including a value with an embedded quote",
+      "level": "intermediate",
+      "track": "ai",
+      "feature": "gen",
+      "status": "open"
+    },
+    {
+      "id": "QA-005",
+      "title": "Gherkin feature file output",
+      "body": "Teams using Cucumber or playwright-bdd want `.feature` files, not just Playwright skeletons. Add `toGherkin(story, cases)` that writes a Feature with one Scenario per case, reusing Given/When/Then lines when the criteria had them.\n\n**Acceptance criteria**\n- Valid Gherkin that parses with `@cucumber/gherkin` in a test\n- Scenarios tagged with `@happy`, `@negative`, `@boundary` and so on\n- Demo gets a Spec / Gherkin toggle",
+      "level": "intermediate",
+      "track": "ai",
+      "feature": "gen",
+      "status": "open"
+    },
+    {
+      "id": "QA-006",
+      "title": "Pairwise combinations for multi-option criteria",
+      "body": "When a story lists several independent options (browser, plan, payment method), testing every combination explodes. Detect lists of options and generate an all-pairs set of cases instead of a full cartesian product.\n\n**Acceptance criteria**\n- Deterministic pairwise generator in `qapath/pairwise.js`\n- For 3 factors of 3 values it produces at most 10 cases covering every pair\n- Tests verify pair coverage programmatically",
+      "level": "intermediate",
+      "track": "ai",
+      "feature": "gen",
+      "status": "open"
+    },
+    {
+      "id": "QA-007",
+      "title": "Equivalence classes for numeric ranges",
+      "body": "Boundary cases cover the edges of 'between 1 and 10', but testers also want one representative value from inside and outside each range. Add equivalence-class cases alongside the boundary ones, clearly labelled.\n\n**Acceptance criteria**\n- One valid and two invalid class cases per range rule\n- Labels say 'Equivalence: inside range' or similar\n- No duplicates when a boundary value equals the representative",
+      "level": "intermediate",
+      "track": "ai",
+      "feature": "gen",
+      "status": "open"
+    },
+    {
+      "id": "QA-008",
+      "title": "Story quality checklist (INVEST)",
+      "body": "Bad stories produce bad tests. Score the pasted story against INVEST (Independent, Negotiable, Valuable, Estimable, Small, Testable) using simple heuristics and show the gaps before the cases.\n\n**Acceptance criteria**\n- `checkStory(text)` returns six named checks with pass/fail and a hint\n- Vague words such as 'fast', 'easy' and 'user-friendly' are flagged as untestable\n- Shown above the generated cases in the demo",
+      "level": "intermediate",
+      "track": "ai",
+      "feature": "gen",
+      "status": "open"
+    },
+    {
+      "id": "QA-009",
+      "title": "LLM-assisted edge cases with a deterministic core",
+      "body": "The rule-based generator is predictable but misses domain-specific edge cases. Add an optional provider interface that asks a language model for extra cases, then validates and de-duplicates them against the rule-based set so the output stays reviewable.\n\n**Acceptance criteria**\n- Provider interface with a fake provider for tests; keys only from env vars, never in the repo\n- LLM cases are tagged `source: \"llm\"` and never replace rule-based ones\n- Cases that repeat an existing title or lack an expectation are dropped, with tests",
+      "level": "advanced",
+      "track": "ai",
+      "feature": "gen",
+      "status": "open"
+    },
+    {
+      "id": "QA-010",
+      "title": "Risk-based prioritisation of generated cases",
+      "body": "Every case gets a fixed priority today. Score risk from signals in the story (money, auth, personal data, irreversible actions) and order cases so the riskiest run first.\n\n**Acceptance criteria**\n- Documented risk signals with weights in `qapath/risk.js`\n- Each case gets a numeric `risk` and a one-line reason\n- Tests with three fictional stories of different risk",
+      "level": "advanced",
+      "track": "ai",
+      "feature": "gen",
+      "status": "open"
+    },
+    {
+      "id": "QA-011",
+      "title": "Generate cases from an OpenAPI operation",
+      "body": "API testers often start from an OpenAPI document rather than a story. Given one operation (path, method, parameters, request body schema), generate positive, missing-field, wrong-type and boundary request cases.\n\n**Acceptance criteria**\n- `openApiToCases(doc, operationId)` handles path, query and body parameters\n- Uses `minimum`, `maxLength`, `enum` and `required` to derive cases\n- Fixture: a fictional bookings API with three operations",
+      "level": "advanced",
+      "track": "ai",
+      "feature": "gen",
+      "status": "open"
+    },
+    {
+      "id": "QA-012",
+      "title": "Regex presets for phone numbers and postcodes",
+      "body": "`PRESETS` in `qapath/regex.js` has email, ISO date, HTTP status and UUID. Add presets testers reach for often: E.164 phone numbers, UK postcodes, US ZIP codes and semantic version strings.\n\n**Acceptance criteria**\n- Four presets with sample text in the demo that matches and fails\n- Tests for two matching and two non-matching values per preset\n- Presets render as buttons without wrapping awkwardly at 390px",
+      "level": "good-first-issue",
+      "track": "web",
+      "feature": "gen",
+      "status": "open"
+    },
+    {
+      "id": "QA-013",
+      "title": "Explain the regex token by token",
+      "body": "Newer testers copy patterns they do not understand. Add a plain-English breakdown under the regex tester: `\\d{4}` becomes 'exactly 4 digits', `(?<year>...)` becomes 'a group named year'.\n\n**Acceptance criteria**\n- `explainRegex(pattern)` covers classes, quantifiers, groups, anchors and alternation\n- Unknown constructs fall back to showing the raw token\n- Tests for at least ten tokens",
+      "level": "good-first-issue",
+      "track": "web",
+      "feature": "gen",
+      "status": "open"
+    },
+    {
+      "id": "QA-014",
+      "title": "Catastrophic backtracking warning",
+      "body": "Patterns like `(a+)+$` can freeze a page or a server. Detect nested quantifiers and other ReDoS shapes before running, and run user patterns in a Web Worker with a timeout so the demo never hangs.\n\n**Acceptance criteria**\n- Static check warns on nested quantifiers with an explanation\n- Matching runs in a Worker and is cancelled after 500 ms\n- Test with a known evil pattern proves the UI stays responsive",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "gen",
+      "status": "open"
+    },
+    {
+      "id": "QA-015",
+      "title": "Replace mode for the regex tester",
+      "body": "Testers also use regexes to scrub logs and build fixtures. Add a replacement field supporting `$1` and `$<name>` and show the transformed text live.\n\n**Acceptance criteria**\n- Replacement preview updates as you type\n- Named and numbered group references work\n- Invalid references are shown as a styled error, not an exception",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "gen",
+      "status": "open"
+    },
+    {
+      "id": "QA-016",
+      "title": "Generate a regex from examples",
+      "body": "Let testers paste strings that should match and strings that should not, and propose a pattern. Start with a search over common token classes; the result must pass every example.\n\n**Acceptance criteria**\n- Proposed pattern matches all positives and no negatives, verified before display\n- Gives up gracefully with a clear message when no pattern is found within a time budget\n- Tests with five example sets",
+      "level": "advanced",
+      "track": "ai",
+      "feature": "gen",
+      "status": "open"
+    },
+    {
+      "id": "QA-017",
+      "title": "Guide: from user story to test plan",
+      "body": "Write a practical guide in `docs/story-to-tests.md` that walks through the sample story, explains each kind of case the generator makes and when a human should add more.\n\n**Acceptance criteria**\n- Uses only fictional examples\n- Explains boundary values and equivalence classes with diagrams or tables\n- Linked from the README and the demo panel",
+      "level": "intermediate",
+      "track": "content",
+      "feature": "gen",
+      "status": "open"
+    },
+    {
+      "id": "QA-018",
+      "title": "Mutation score for generated cases",
+      "body": "How good are the generated cases really? Build a small fictional form validator, mutate it (flip comparisons, drop checks), and measure how many mutants the generated cases would kill when turned into executable tests.\n\n**Acceptance criteria**\n- Script in `bench/mutation/` that reports a mutation score\n- At least 15 mutants across 4 operators\n- Results table added to the docs with honest limitations",
+      "level": "advanced",
+      "track": "ai",
+      "feature": "gen",
+      "status": "open"
+    },
+    {
+      "id": "QA-019",
+      "title": "Support the `minProperties` and `maxProperties` keywords",
+      "body": "`validateSchema` in `qapath/schema.js` ignores object size keywords. Add `minProperties` and `maxProperties` with error messages in the same style as `minItems`.\n\n**Acceptance criteria**\n- Both keywords validated with readable messages\n- Tests for under, at and over the limit\n- README keyword table updated",
+      "level": "good-first-issue",
+      "track": "web",
+      "feature": "api",
+      "status": "open"
+    },
+    {
+      "id": "QA-020",
+      "title": "Support `prefixItems` for tuple arrays",
+      "body": "Responses such as `[lat, lng]` are tuples. Implement draft 2020-12 `prefixItems` so each position gets its own schema, and make `items` apply only after the prefix.\n\n**Acceptance criteria**\n- `prefixItems` validated per index with paths like `$.location[1]`\n- `items: false` rejects extra elements\n- Tests for short, exact and long tuples",
+      "level": "good-first-issue",
+      "track": "web",
+      "feature": "api",
+      "status": "open"
+    },
+    {
+      "id": "QA-021",
+      "title": "Add `ipv4`, `hostname` and `time` formats",
+      "body": "The `FORMATS` table covers email, uri, date-time, date and uuid. Add `ipv4`, `ipv6`, `hostname` and `time` with strict, well-tested checks.\n\n**Acceptance criteria**\n- Four new format checks\n- Valid and invalid examples for each in tests\n- `inferSchema` detects them where unambiguous",
+      "level": "good-first-issue",
+      "track": "web",
+      "feature": "api",
+      "status": "open"
+    },
+    {
+      "id": "QA-022",
+      "title": "Collapse duplicate errors in the validator output",
+      "body": "When every item in an array fails the same rule, the demo lists the same message dozens of times. Group identical keyword and message pairs and show 'and 23 more' with an expander.\n\n**Acceptance criteria**\n- Errors grouped by keyword and message, with a count\n- Expander reveals every path\n- Still shows each unique error individually",
+      "level": "good-first-issue",
+      "track": "design",
+      "feature": "api",
+      "status": "open"
+    },
+    {
+      "id": "QA-023",
+      "title": "`if` / `then` / `else` and `dependentRequired`",
+      "body": "Real contracts say things like 'if `type` is card then `last4` is required'. Implement `if`/`then`/`else` and `dependentRequired` in the validator.\n\n**Acceptance criteria**\n- Conditional schemas validated with errors pointing at the right path\n- `dependentRequired` reports which trigger property caused the error\n- Tests mirroring the JSON Schema test suite cases for these keywords",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "api",
+      "status": "open"
+    },
+    {
+      "id": "QA-024",
+      "title": "Run the official JSON Schema test suite",
+      "body": "Prove compliance instead of guessing. Vendor the relevant draft 2020-12 files from the JSON-Schema-Test-Suite and run them in `node --test`, with an allow-list for keywords not implemented yet.\n\n**Acceptance criteria**\n- Script that runs the suite and prints pass rate per keyword\n- Unsupported keywords listed explicitly, not silently skipped\n- Pass rate published in the README",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "api",
+      "status": "open"
+    },
+    {
+      "id": "QA-025",
+      "title": "Response snapshot diffing",
+      "body": "Regression testing APIs often means 'tell me what changed'. Add `diffResponses(before, after)` that reports added, removed and changed paths, ignoring volatile fields like ids and timestamps by pattern.\n\n**Acceptance criteria**\n- Diff output lists paths with old and new values\n- Ignore rules accept JSON paths with wildcards\n- Demo tab or panel to paste two responses",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "api",
+      "status": "open"
+    },
+    {
+      "id": "QA-026",
+      "title": "Contract test runner CLI",
+      "body": "Add `npx qapath contract <schema.json> <url>` that calls an endpoint and validates the response, exiting non-zero on violations so it can run in a local verify script.\n\n**Acceptance criteria**\n- Supports method, headers and body flags\n- Prints violations in the same format as the demo\n- Tests use a local HTTP server, not the internet",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "api",
+      "status": "open"
+    },
+    {
+      "id": "QA-027",
+      "title": "Validate a HAR file against schemas",
+      "body": "Testers can export a HAR from browser dev tools. Map URL patterns to schemas and validate every matching response in the HAR at once.\n\n**Acceptance criteria**\n- `validateHar(har, rules)` returns results per request\n- URL patterns support path parameters like `/users/:id`\n- Fixture HAR with fictional data only",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "api",
+      "status": "open"
+    },
+    {
+      "id": "QA-028",
+      "title": "Infer a stricter schema from many responses",
+      "body": "`inferSchema` looks at one example and marks every field required. Given several responses, infer which fields are optional, which strings are enums and sensible numeric ranges.\n\n**Acceptance criteria**\n- Fields missing in any sample become optional\n- Strings with at most 8 distinct values across 20+ samples become enums\n- Tests with a fixture of 30 fictional responses",
+      "level": "intermediate",
+      "track": "ai",
+      "feature": "api",
+      "status": "open"
+    },
+    {
+      "id": "QA-029",
+      "title": "`$ref` across files and `$id` resolution",
+      "body": "`resolve` only handles local `#/` references. Support `$id`, relative refs between schema files and `$defs`, with cycle detection.\n\n**Acceptance criteria**\n- Multi-file schemas resolve from an in-memory map or the file system\n- Recursive schemas (a tree of comments) validate without infinite loops\n- Clear error for an unresolvable ref",
+      "level": "advanced",
+      "track": "web",
+      "feature": "api",
+      "status": "open"
+    },
+    {
+      "id": "QA-030",
+      "title": "Consumer-driven contract tests",
+      "body": "Let a front end record the fields it actually uses and verify the provider still returns them. Implement a minimal consumer contract format and a verifier, inspired by Pact but far smaller.\n\n**Acceptance criteria**\n- Contract file format documented in `docs/contracts.md`\n- Verifier reports which consumer expectation broke\n- Example consumer and provider in `examples/` with fictional data",
+      "level": "advanced",
+      "track": "web",
+      "feature": "api",
+      "status": "open"
+    },
+    {
+      "id": "QA-031",
+      "title": "Classify API regressions by likely cause",
+      "body": "When a response diff appears, testers waste time deciding if it matters. Classify diffs as likely breaking (type change, removed field), risky (enum value added) or safe (new optional field), and explain why.\n\n**Acceptance criteria**\n- Rule-based classifier with a documented rubric\n- Optional model-based explanation behind a provider interface with a fake for tests\n- Labelled fixture set of 40 diffs with accuracy reported",
+      "level": "advanced",
+      "track": "ai",
+      "feature": "api",
+      "status": "open"
+    },
+    {
+      "id": "QA-032",
+      "title": "Fuzz requests from a schema",
+      "body": "Generate many valid and invalid request bodies from a JSON Schema to shake out validation bugs. Use seeded randomness so a failure can be reproduced exactly.\n\n**Acceptance criteria**\n- `fuzz(schema, { seed, count })` yields valid and deliberately invalid bodies\n- Same seed produces the same sequence\n- Shrinks a failing body to a minimal example",
+      "level": "advanced",
+      "track": "web",
+      "feature": "api",
+      "status": "open"
+    },
+    {
+      "id": "QA-033",
+      "title": "Guide: contract testing a REST API",
+      "body": "Write `docs/api-contracts.md`: what a contract is, how to write a schema from a real response, how to tighten it and how to run it locally before every release.\n\n**Acceptance criteria**\n- Walks through the demo sample end to end\n- Covers `additionalProperties: false` and why it catches drift\n- Includes a troubleshooting section for common errors",
+      "level": "intermediate",
+      "track": "content",
+      "feature": "api",
+      "status": "open"
+    },
+    {
+      "id": "QA-034",
+      "title": "Detect PII in API responses",
+      "body": "Test environments leak real-looking personal data more often than people think. Flag fields that look like emails, phone numbers, national ids or card numbers in responses, with confidence and the path.\n\n**Acceptance criteria**\n- Pattern checks plus a Luhn check for card numbers\n- Optional ML-based name detection behind a provider interface\n- Never logs or stores the values it finds; tests prove it",
+      "level": "advanced",
+      "track": "ai",
+      "feature": "api",
+      "status": "open"
+    },
+    {
+      "id": "QA-035",
+      "title": "Explain each validator keyword in the demo",
+      "body": "Error badges like `exclusiveMinimum` mean little to newer testers. Add a tooltip or popover with one sentence per keyword and a link to the spec section.\n\n**Acceptance criteria**\n- Every keyword the validator supports has an explanation\n- Popover is keyboard accessible and dismissible with Escape\n- Copy lives in one data file, not scattered through code",
+      "level": "good-first-issue",
+      "track": "content",
+      "feature": "api",
+      "status": "open"
+    },
+    {
+      "id": "QA-036",
+      "title": "GraphQL response validation",
+      "body": "Many teams test GraphQL too. Accept a GraphQL SDL type and a response `data` object and validate nullability and types, reusing the schema validator's error format.\n\n**Acceptance criteria**\n- Supports scalars, lists, non-null and nested object types\n- Paths match the response structure\n- Tests with a fictional library API",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "api",
+      "status": "open"
+    },
+    {
+      "id": "QA-037",
+      "title": "Rule: iframes need a title",
+      "body": "Add a rule to `RULES` in `qapath/a11y.js` that flags `<iframe>` elements without a non-empty `title`, mapped to WCAG 4.1.2.\n\n**Acceptance criteria**\n- New rule with id `frame-title`, severity serious\n- Tests for missing, empty and present titles\n- Demo sample unchanged unless you add an iframe to it",
+      "level": "good-first-issue",
+      "track": "web",
+      "feature": "a11y",
+      "status": "open"
+    },
+    {
+      "id": "QA-038",
+      "title": "Rule: tables need header cells",
+      "body": "Data tables without `<th>` are hard to navigate with a screen reader. Flag tables with more than one row that have no `th` elements, unless they are marked `role=\"presentation\"`.\n\n**Acceptance criteria**\n- Rule id `table-headers` mapped to WCAG 1.3.1\n- Layout tables with role presentation are skipped\n- Tests for both cases",
+      "level": "good-first-issue",
+      "track": "web",
+      "feature": "a11y",
+      "status": "open"
+    },
+    {
+      "id": "QA-039",
+      "title": "Rule: page should have exactly one h1",
+      "body": "Flag snippets that contain an `<html>` or `<body>` element but no `h1`, or more than one `h1`, with a moderate severity.\n\n**Acceptance criteria**\n- Rule id `page-has-h1`\n- Fragments without html or body are not flagged\n- Tests for zero, one and two h1 elements",
+      "level": "good-first-issue",
+      "track": "web",
+      "feature": "a11y",
+      "status": "open"
+    },
+    {
+      "id": "QA-040",
+      "title": "Plain-language rule descriptions",
+      "body": "Each rule's message and fix are written for developers. Add a `plain` field per rule aimed at product managers and designers, and show it under the technical message in the report.\n\n**Acceptance criteria**\n- Every rule has a one-sentence plain explanation\n- Reviewed for jargon: no acronyms without expansion\n- Rendered in the demo report",
+      "level": "good-first-issue",
+      "track": "content",
+      "feature": "a11y",
+      "status": "open"
+    },
+    {
+      "id": "QA-041",
+      "title": "Colour contrast from inline styles",
+      "body": "The audit cannot see computed CSS, but it can check inline `style=\"color:…;background:…\"` pairs. Parse hex, rgb and named colours and flag text below WCAG AA contrast.\n\n**Acceptance criteria**\n- Contrast ratio computed per WCAG 2.2 relative luminance\n- Large text (24px or 18.66px bold) uses the 3:1 threshold\n- Tests with known ratios such as #777 on white",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "a11y",
+      "status": "open"
+    },
+    {
+      "id": "QA-042",
+      "title": "ARIA validity checks",
+      "body": "Misused ARIA is worse than none. Flag unknown roles, `aria-*` attributes not allowed on a role, and required ARIA children that are missing (for example a `listbox` with no `option`).\n\n**Acceptance criteria**\n- Role and attribute data stored in a small JSON table\n- At least 20 roles covered\n- Tests for invalid role, disallowed attribute and missing child",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "a11y",
+      "status": "open"
+    },
+    {
+      "id": "QA-043",
+      "title": "Landmark structure report",
+      "body": "Show the page's landmarks (header, nav, main, footer, aside, regions with names) as a tree, and flag missing `main` or duplicate unlabeled `nav` elements.\n\n**Acceptance criteria**\n- `landmarks(tree)` returns a nested outline\n- Rules for missing main and duplicate unlabeled landmarks\n- Outline rendered in the demo report",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "a11y",
+      "status": "open"
+    },
+    {
+      "id": "QA-044",
+      "title": "Audit a live URL with axe-core in Playwright",
+      "body": "The snippet audit is static. Add a Node script that opens a URL in Playwright, runs axe-core and converts the results into the same report format, so both tools speak one language.\n\n**Acceptance criteria**\n- `npx qapath a11y <url>` prints a summary and writes JSON\n- Maps axe impact levels to our severities\n- Runs against a local fixture page in tests",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "a11y",
+      "status": "open"
+    },
+    {
+      "id": "QA-045",
+      "title": "Shareable HTML accessibility report",
+      "body": "Stakeholders want a report they can open without the tool. Generate a single self-contained HTML file with the score, issues grouped by severity, and fixes, styled in the QAPath look.\n\n**Acceptance criteria**\n- One HTML file with inline CSS, works offline\n- Light and dark mode via prefers-color-scheme\n- Report itself passes our own audit with no serious issues",
+      "level": "intermediate",
+      "track": "design",
+      "feature": "a11y",
+      "status": "open"
+    },
+    {
+      "id": "QA-046",
+      "title": "Keyboard trap and focus order sweep",
+      "body": "Use Playwright to tab through a page, record the focus order and detect traps where focus cannot leave a component. Report the sequence as a numbered overlay screenshot.\n\n**Acceptance criteria**\n- Records up to 200 tab stops with element descriptions\n- Flags a trap when focus cycles inside a subtree\n- Overlay screenshot saved alongside the JSON report",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "a11y",
+      "status": "open"
+    },
+    {
+      "id": "QA-047",
+      "title": "Alt text quality scoring",
+      "body": "An `alt` attribute exists but says 'image' or 'IMG_2041.jpg'. Score alt text quality: flag file names, generic words and duplicates of nearby captions, and optionally compare against an image caption model.\n\n**Acceptance criteria**\n- Heuristic checks with tests for each failure type\n- Optional captioning provider interface with a fake for tests; no keys in the repo\n- Report suggests what a better alt text should describe",
+      "level": "advanced",
+      "track": "ai",
+      "feature": "a11y",
+      "status": "open"
+    },
+    {
+      "id": "QA-048",
+      "title": "Suggest fixes as code patches",
+      "body": "Turn each issue into a proposed patch: add a `label`, swap a clickable `div` for a `button`, add `lang`. Rule-based first, with an optional model for harder cases, always shown as a diff for human review.\n\n**Acceptance criteria**\n- Patches for at least six rules\n- Diff view in the demo with accept/copy\n- Patched snippet re-audited automatically to prove the fix",
+      "level": "advanced",
+      "track": "ai",
+      "feature": "a11y",
+      "status": "open"
+    },
+    {
+      "id": "QA-049",
+      "title": "Screen reader announcement simulator",
+      "body": "Show roughly what a screen reader would say when tabbing through a snippet: role, name, state. It is a teaching aid, not a replacement for real testing, and must say so.\n\n**Acceptance criteria**\n- Computes accessible name per the accname spec for common cases\n- Lists announcements in order with role and state\n- Clear disclaimer in the UI and docs",
+      "level": "advanced",
+      "track": "web",
+      "feature": "a11y",
+      "status": "open"
+    },
+    {
+      "id": "QA-050",
+      "title": "Cluster repeated issues across many pages",
+      "body": "Sweeping 200 pages produces thousands of issues that are really ten bugs in shared components. Cluster issues by rule, selector shape and snippet similarity so teams fix the component once.\n\n**Acceptance criteria**\n- Clustering groups issues and names the likely shared component\n- Similarity method documented and tested on a fixture crawl\n- Report shows clusters ranked by pages affected",
+      "level": "advanced",
+      "track": "ai",
+      "feature": "a11y",
+      "status": "open"
+    },
+    {
+      "id": "QA-051",
+      "title": "Guide: manual accessibility checks automation misses",
+      "body": "Automated rules find a minority of real problems. Write `docs/manual-a11y.md` covering keyboard-only use, zoom to 400%, screen reader smoke tests and reduced motion, with a printable checklist.\n\n**Acceptance criteria**\n- Checklist with at least 20 items mapped to WCAG criteria\n- Steps for VoiceOver and NVDA\n- Linked from the audit results",
+      "level": "intermediate",
+      "track": "content",
+      "feature": "a11y",
+      "status": "open"
+    },
+    {
+      "id": "QA-052",
+      "title": "Line and column numbers for every issue",
+      "body": "Issues show a line number but long one-line snippets are hard to locate. Track the column in `parseHtml` and highlight the offending tag in the input when an issue is clicked.\n\n**Acceptance criteria**\n- Each node records line and column\n- Clicking an issue selects the tag in the textarea\n- Tests for multi-line and single-line snippets",
+      "level": "good-first-issue",
+      "track": "web",
+      "feature": "a11y",
+      "status": "open"
+    },
+    {
+      "id": "QA-053",
+      "title": "Scaffold the `packages/playwright-preset` folder",
+      "body": "Create the package that will hold the shared Playwright config: sensible timeouts, retries only in a local verify mode, trace on first retry and HTML reporter.\n\n**Acceptance criteria**\n- `packages/playwright-preset/index.js` exports a config factory\n- README section showing how an app imports it\n- A smoke test that loads the config",
+      "level": "good-first-issue",
+      "track": "web",
+      "feature": "fw",
+      "status": "open"
+    },
+    {
+      "id": "QA-054",
+      "title": "Vitest preset with coverage thresholds",
+      "body": "Add `packages/vitest-preset` with jsdom and node environments, V8 coverage and default thresholds teams can override.\n\n**Acceptance criteria**\n- Preset exports `defineQapathConfig(overrides)`\n- Coverage thresholds default to 80% lines and can be changed\n- Example usage in `examples/vite-app`",
+      "level": "good-first-issue",
+      "track": "web",
+      "feature": "fw",
+      "status": "open"
+    },
+    {
+      "id": "QA-055",
+      "title": "Write the testing pyramid page",
+      "body": "Add `docs/strategy.md` explaining what belongs in unit, integration and E2E tests in a Next.js or Vite app, with examples from the example apps.\n\n**Acceptance criteria**\n- Clear rules of thumb with one example each\n- Explains why too many E2E tests slow teams down\n- Linked from the README",
+      "level": "good-first-issue",
+      "track": "content",
+      "feature": "fw",
+      "status": "open"
+    },
+    {
+      "id": "QA-056",
+      "title": "Local verify script",
+      "body": "This project runs checks locally rather than on hosted pipelines. Add `scripts/verify.sh` that runs lint, unit tests, the site build and the library tests, failing fast with a clear summary.\n\n**Acceptance criteria**\n- Exits non-zero on the first failure and names the step\n- Works on macOS and Linux\n- Documented in the README contributing section",
+      "level": "good-first-issue",
+      "track": "web",
+      "feature": "fw",
+      "status": "open"
+    },
+    {
+      "id": "QA-057",
+      "title": "Example Next.js app with E2E tests",
+      "body": "Add `examples/next-app`: a tiny fictional bookings app with three pages and Playwright tests using the preset, page objects and fixtures.\n\n**Acceptance criteria**\n- App runs with `npm run dev`\n- At least six E2E tests covering forms, navigation and errors\n- Tests pass locally in under one minute",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "fw",
+      "status": "open"
+    },
+    {
+      "id": "QA-058",
+      "title": "Page object generator",
+      "body": "Writing page objects by hand is tedious. Given a URL, list interactive elements with role-based locators and generate a typed page object class.\n\n**Acceptance criteria**\n- Uses `getByRole` and `getByLabel` locators, never brittle CSS paths\n- Output compiles with TypeScript\n- Tested against the example app",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "fw",
+      "status": "open"
+    },
+    {
+      "id": "QA-059",
+      "title": "Test data factories",
+      "body": "Add a small factory helper for building fictional users, orders and addresses with overrides and sequences, so tests stop hand-writing JSON.\n\n**Acceptance criteria**\n- `factory(define)` supports overrides, sequences and traits\n- Seeded so data is reproducible\n- Fictional names from a bundled list, no real people",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "fw",
+      "status": "open"
+    },
+    {
+      "id": "QA-060",
+      "title": "Mock API layer with MSW",
+      "body": "Integrate Mock Service Worker into both presets so unit and E2E tests can share handlers, with a documented pattern for error and slow-response cases.\n\n**Acceptance criteria**\n- Shared handlers folder used by Vitest and Playwright\n- Examples for 500, timeout and empty states\n- Docs page explaining when to mock and when not to",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "fw",
+      "status": "open"
+    },
+    {
+      "id": "QA-061",
+      "title": "Visual regression snapshots",
+      "body": "Add a helper around Playwright screenshots with masking for dynamic regions, per-theme baselines (light and dark) and a readable diff report.\n\n**Acceptance criteria**\n- Masks configurable per test\n- Baselines stored per browser and theme\n- Threshold documented and tuned to avoid flaky diffs",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "fw",
+      "status": "open"
+    },
+    {
+      "id": "QA-062",
+      "title": "Readable HTML test report theme",
+      "body": "Give the test report the QAPath look: summary at the top, failures first, traces one click away, light and dark modes.\n\n**Acceptance criteria**\n- Custom reporter or styled wrapper over the Playwright HTML report\n- Failures sorted first with error excerpt\n- Accessible: passes our own audit",
+      "level": "intermediate",
+      "track": "design",
+      "feature": "fw",
+      "status": "open"
+    },
+    {
+      "id": "QA-063",
+      "title": "Flaky test detector",
+      "body": "Run a suite several times, record pass/fail per test and classify tests as stable, flaky or broken. Add timing and error-message features to suggest likely causes (race, network, order dependency).\n\n**Acceptance criteria**\n- CLI runs N repetitions and writes a JSON history\n- Classifier with documented features and thresholds\n- Report lists flaky tests with a suggested cause and evidence",
+      "level": "advanced",
+      "track": "ai",
+      "feature": "fw",
+      "status": "open"
+    },
+    {
+      "id": "QA-064",
+      "title": "Self-healing locator suggestions",
+      "body": "When a locator breaks after a UI change, suggest the most likely replacement by comparing the old element's role, name, text and position with candidates on the new page.\n\n**Acceptance criteria**\n- Scoring function over role, accessible name, text similarity and DOM position\n- Suggestions are shown, never auto-applied\n- Evaluated on a fixture of 20 before/after page pairs",
+      "level": "advanced",
+      "track": "ai",
+      "feature": "fw",
+      "status": "open"
+    },
+    {
+      "id": "QA-065",
+      "title": "Test impact analysis",
+      "body": "Run only the tests affected by a change. Map source files to tests using coverage data, then pick tests for a git diff, with a safety fallback to the full suite.\n\n**Acceptance criteria**\n- Coverage map built from Vitest V8 output\n- `qapath affected --base main` prints the tests to run\n- Falls back to everything when config or shared files change",
+      "level": "advanced",
+      "track": "ai",
+      "feature": "fw",
+      "status": "open"
+    },
+    {
+      "id": "QA-066",
+      "title": "Parallel sharding with balanced timing",
+      "body": "Split E2E tests across workers using recorded durations instead of file counts, so no shard runs twice as long as the others.\n\n**Acceptance criteria**\n- Timing history stored locally in JSON\n- Greedy balancing algorithm with tests\n- Docs show before/after shard times on the example app",
+      "level": "advanced",
+      "track": "web",
+      "feature": "fw",
+      "status": "open"
+    },
+    {
+      "id": "QA-067",
+      "title": "Summarise failing test runs",
+      "body": "A run with 30 failures is overwhelming. Group failures by root cause using error messages and stack traces, and write a short summary per group. Rule-based grouping first, optional model summary second.\n\n**Acceptance criteria**\n- Grouping by normalised error signature\n- Optional summary provider behind an interface with a fake in tests\n- Summary never invents test names that are not in the run",
+      "level": "advanced",
+      "track": "ai",
+      "feature": "fw",
+      "status": "open"
+    },
+    {
+      "id": "QA-068",
+      "title": "Accessibility assertions for Playwright",
+      "body": "Add `expect(page).toBeAccessible()` that runs axe-core and fails with our readable report format, with options to ignore known issues by rule id.\n\n**Acceptance criteria**\n- Custom matcher registered by the preset\n- Failure message lists issues with fixes\n- Ignore list requires a reason string",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "fw",
+      "status": "open"
+    },
+    {
+      "id": "QA-069",
+      "title": "Component testing for React and Vue",
+      "body": "Extend the presets to Playwright component testing for React and Vue, with shared fixtures for theme and router context.\n\n**Acceptance criteria**\n- Working examples for one React and one Vue component\n- Theme fixture renders both light and dark\n- Docs on when to prefer component over E2E tests",
+      "level": "advanced",
+      "track": "web",
+      "feature": "fw",
+      "status": "open"
+    },
+    {
+      "id": "QA-070",
+      "title": "k6 smoke test template",
+      "body": "Add `perf/k6/smoke.js`: a one-user, one-minute script against the example app with thresholds for error rate and p95 latency.\n\n**Acceptance criteria**\n- Thresholds fail the run when breached\n- Base URL from an environment variable\n- README section on installing k6 and running it",
+      "level": "good-first-issue",
+      "track": "web",
+      "feature": "perf",
+      "status": "open"
+    },
+    {
+      "id": "QA-071",
+      "title": "Explain Core Web Vitals in plain words",
+      "body": "Write `docs/web-vitals.md` explaining LCP, INP and CLS, what good looks like, and how each one feels to a user, with fictional before/after examples.\n\n**Acceptance criteria**\n- Thresholds for good, needs improvement and poor\n- One practical fix per metric\n- Linked from the performance section of the site",
+      "level": "good-first-issue",
+      "track": "content",
+      "feature": "perf",
+      "status": "open"
+    },
+    {
+      "id": "QA-072",
+      "title": "Performance budget JSON format",
+      "body": "Define a `perf-budget.json` format listing limits for bundle size, LCP, INP, CLS and API p95, with a JSON Schema so it validates in our own validator.\n\n**Acceptance criteria**\n- Schema in `perf/budget.schema.json`\n- Example budget for the example app\n- Validation test using `validateSchema`",
+      "level": "good-first-issue",
+      "track": "web",
+      "feature": "perf",
+      "status": "open"
+    },
+    {
+      "id": "QA-073",
+      "title": "Load profiles: ramp, spike and soak",
+      "body": "Add k6 scenarios for ramp-up, spike and soak tests with shared options, so teams can pick a profile instead of writing one from scratch.\n\n**Acceptance criteria**\n- Three scenarios selectable by an env var\n- Each documents what question it answers\n- Thresholds per scenario",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "perf",
+      "status": "open"
+    },
+    {
+      "id": "QA-074",
+      "title": "Lighthouse runs with median of five",
+      "body": "Single Lighthouse runs are noisy. Run five times per URL, take the median per metric and compare against the budget file.\n\n**Acceptance criteria**\n- Script writes a JSON summary and a short table\n- Fails when the median breaks the budget\n- Throttling settings documented",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "perf",
+      "status": "open"
+    },
+    {
+      "id": "QA-075",
+      "title": "Bundle size tracker",
+      "body": "Record the size of each built JS and CSS asset, compare against the last saved baseline and report growth over a threshold.\n\n**Acceptance criteria**\n- Works for Vite and Next.js builds\n- Baseline saved locally in JSON\n- Readable diff with the largest changes first",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "perf",
+      "status": "open"
+    },
+    {
+      "id": "QA-076",
+      "title": "Benchmark results dashboard",
+      "body": "Build a static page that charts saved benchmark runs over time (p95, error rate, LCP) with budget lines, in the QAPath look.\n\n**Acceptance criteria**\n- Reads JSON results from `perf/results/`\n- Charts readable at 390px and in dark mode\n- Empty state explains how to record a first run",
+      "level": "intermediate",
+      "track": "design",
+      "feature": "perf",
+      "status": "open"
+    },
+    {
+      "id": "QA-077",
+      "title": "Real user metrics snippet",
+      "body": "Add a tiny `web-vitals` based snippet the example apps can include to log LCP, INP and CLS to the console or a local endpoint, so lab and field numbers can be compared.\n\n**Acceptance criteria**\n- Snippet under 2 KB gzipped\n- No third-party endpoints by default\n- Docs on privacy and sampling",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "perf",
+      "status": "open"
+    },
+    {
+      "id": "QA-078",
+      "title": "Anomaly detection on benchmark history",
+      "body": "A fixed threshold misses slow creep. Detect anomalies in saved run history with a rolling median and MAD, and flag runs that are statistically slower even if under budget.\n\n**Acceptance criteria**\n- Detector documented with parameters\n- Fixture history with injected regressions, all detected\n- False positive rate reported on stable history",
+      "level": "advanced",
+      "track": "ai",
+      "feature": "perf",
+      "status": "open"
+    },
+    {
+      "id": "QA-079",
+      "title": "Explain a slow trace",
+      "body": "Given a Chrome performance trace, find the long tasks and the scripts behind them, and produce a ranked list of likely causes. Optional model summary behind an interface.\n\n**Acceptance criteria**\n- Parses trace events and finds tasks over 50 ms\n- Attributes time to script URLs\n- Summary cites only data present in the trace",
+      "level": "advanced",
+      "track": "ai",
+      "feature": "perf",
+      "status": "open"
+    },
+    {
+      "id": "QA-080",
+      "title": "Reproducible benchmark environment",
+      "body": "Benchmark numbers vary with the machine. Add a Docker-based runner with pinned CPU limits and a warm-up phase, and record environment metadata with every result.\n\n**Acceptance criteria**\n- `npm run bench` runs inside the container\n- Results include CPU, memory and version metadata\n- Variance across 5 runs documented",
+      "level": "advanced",
+      "track": "web",
+      "feature": "perf",
+      "status": "open"
+    },
+    {
+      "id": "QA-081",
+      "title": "Predict load test capacity from small runs",
+      "body": "Running a full-size load test is expensive. Fit a simple model on a few small ramp runs to estimate the request rate where p95 breaks the budget, with an uncertainty range.\n\n**Acceptance criteria**\n- Model and assumptions documented\n- Prediction validated against a real ramp on the example app\n- Report shows estimate, range and caveats",
+      "level": "advanced",
+      "track": "ai",
+      "feature": "perf",
+      "status": "open"
+    },
+    {
+      "id": "QA-082",
+      "title": "Classify k6 errors",
+      "body": "k6 runs fail with many error strings. Group them into timeouts, connection resets, 4xx and 5xx families with counts and first occurrence, and suggest where to look.\n\n**Acceptance criteria**\n- Parser for k6 JSON output\n- Groups with counts, first seen time and a hint\n- Tests with a fixture output file",
+      "level": "intermediate",
+      "track": "ai",
+      "feature": "perf",
+      "status": "open"
+    },
+    {
+      "id": "QA-083",
+      "title": "Add timing to the API validator demo",
+      "body": "When the validator runs on a large pasted response, show how long validation took, so people can see the library is fast enough for big payloads.\n\n**Acceptance criteria**\n- Duration shown in milliseconds after each run\n- Uses `performance.now()`\n- Sample with 5,000 items stays under 100 ms on a laptop, noted in docs",
+      "level": "good-first-issue",
+      "track": "web",
+      "feature": "perf",
+      "status": "open"
+    },
+    {
+      "id": "QA-084",
+      "title": "Deep links to each demo tool",
+      "body": "Make `#demo/regex` and similar hashes open the matching tab so people can share a specific tool.\n\n**Acceptance criteria**\n- Hash updates when a tab changes\n- Loading a hash selects the tab and scrolls to the demo\n- Back button restores the previous tab",
+      "level": "good-first-issue",
+      "track": "web",
+      "feature": "site",
+      "status": "open"
+    },
+    {
+      "id": "QA-085",
+      "title": "Arrow-key navigation for demo tabs",
+      "body": "The tabs use `role=\"tab\"` but only respond to clicks. Implement the WAI-ARIA tabs pattern: arrow keys move between tabs, Home and End jump to the ends.\n\n**Acceptance criteria**\n- Roving tabindex on the tab buttons\n- Focus and selection follow the pattern\n- Tested with the keyboard in two browsers",
+      "level": "good-first-issue",
+      "track": "web",
+      "feature": "site",
+      "status": "open"
+    },
+    {
+      "id": "QA-086",
+      "title": "Illustrated empty state for the regex tester",
+      "body": "When the pattern matches nothing, the output shows a plain line. Add a small SVG illustration and a helpful suggestion, matching the site style.\n\n**Acceptance criteria**\n- Self-made SVG, works in light and dark\n- Suggestion text changes with the likely cause (flags, anchors)\n- No layout shift when it appears",
+      "level": "good-first-issue",
+      "track": "design",
+      "feature": "site",
+      "status": "open"
+    },
+    {
+      "id": "QA-087",
+      "title": "Glossary of testing terms",
+      "body": "Add a glossary page or section covering terms used across the site: boundary value, contract, flaky test, p95, WCAG, and more.\n\n**Acceptance criteria**\n- At least 25 terms with one-sentence definitions\n- Each term has an anchor link\n- Linked from the footer",
+      "level": "good-first-issue",
+      "track": "content",
+      "feature": "site",
+      "status": "open"
+    },
+    {
+      "id": "QA-088",
+      "title": "Remember the last used demo inputs",
+      "body": "People lose their pasted story when they reload. Save demo inputs in localStorage, with a clear button to restore the samples.\n\n**Acceptance criteria**\n- Inputs restored on reload per tool\n- Reset sample clears the saved value\n- Nothing leaves the browser",
+      "level": "good-first-issue",
+      "track": "web",
+      "feature": "site",
+      "status": "open"
+    },
+    {
+      "id": "QA-089",
+      "title": "Task board state in the URL",
+      "body": "Filters on the task board reset on reload. Store track, feature, level, status and search in the query string so filtered views can be shared.\n\n**Acceptance criteria**\n- URL updates without adding history entries for every keystroke\n- Loading a URL restores the filters\n- Invalid values fall back to defaults",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "site",
+      "status": "open"
+    },
+    {
+      "id": "QA-090",
+      "title": "Open Graph image generator",
+      "body": "Create a script that renders the social preview image from HTML in the QAPath style, so it stays in sync with the brand.\n\n**Acceptance criteria**\n- 1200×630 PNG under 200 KB\n- Script documented and reproducible\n- Image referenced by og:image",
+      "level": "intermediate",
+      "track": "design",
+      "feature": "site",
+      "status": "open"
+    },
+    {
+      "id": "QA-091",
+      "title": "Contributor spotlight from data",
+      "body": "Celebrate monthly challenge finishers with a section rendered from `data/spotlight.json`, shown only with each person's consent.\n\n**Acceptance criteria**\n- Empty state when nobody is listed yet\n- Consent note in the data file\n- Avatars lazy-loaded",
+      "level": "intermediate",
+      "track": "content",
+      "feature": "site",
+      "status": "open"
+    },
+    {
+      "id": "QA-092",
+      "title": "Unit tests for the site's board module",
+      "body": "`site/public/js/board.js` filters and renders tasks without tests. Extract the pure filtering and markdown functions and test them with `node --test`.\n\n**Acceptance criteria**\n- Filtering covered for each filter and search\n- Markdown helper escapes HTML\n- Tests run as part of `npm test`",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "site",
+      "status": "open"
+    },
+    {
+      "id": "QA-093",
+      "title": "Playwright smoke tests for the live site",
+      "body": "Dogfood the toolkit: add E2E tests that open the site, run each demo tool with its sample and filter the board, in light and dark mode at 390px and desktop.\n\n**Acceptance criteria**\n- Tests run locally against `wrangler dev`\n- Assert no horizontal scroll at 390px\n- Assert no console errors",
+      "level": "intermediate",
+      "track": "web",
+      "feature": "site",
+      "status": "open"
+    },
+    {
+      "id": "QA-094",
+      "title": "Offline support for the demo",
+      "body": "Testers on flaky connections should still be able to use the tools. Add a service worker that caches the site shell, library and task board with a sensible update strategy.\n\n**Acceptance criteria**\n- Demo works offline after the first visit\n- New deploys are picked up on the next visit\n- Update strategy documented",
+      "level": "advanced",
+      "track": "web",
+      "feature": "site",
+      "status": "open"
+    },
+    {
+      "id": "QA-095",
+      "title": "Write a 'first contribution' walkthrough",
+      "body": "A step-by-step guide in `CONTRIBUTING.md` that takes a newcomer from fork to merged PR using a real good first issue as the example.\n\n**Acceptance criteria**\n- Covers fork, branch naming, running tests and opening a PR\n- Explains how to mark a task done in tasks.json\n- Links to Discord for help",
+      "level": "intermediate",
+      "track": "content",
+      "feature": "site",
+      "status": "open"
+    },
+    {
+      "id": "QA-096",
+      "title": "Embed widgets for each tool",
+      "body": "Let bloggers and course authors embed a single tool in an iframe with a preset input, for example a regex lesson.\n\n**Acceptance criteria**\n- `/embed/regex?pattern=...` style routes\n- Embeds follow the parent's light/dark preference when passed\n- Size stays responsive inside the iframe",
+      "level": "advanced",
+      "track": "web",
+      "feature": "site",
+      "status": "open"
+    },
+    {
+      "id": "QA-097",
+      "title": "Natural-language search on the task board",
+      "body": "Searching 'easy accessibility tasks' should find good first issues in the accessibility feature. Parse simple intents (level, feature, track words) from the search box before keyword matching.\n\n**Acceptance criteria**\n- Intent words mapped to filters, shown as removable chips\n- Falls back to keyword search\n- Tests for ten example queries",
+      "level": "intermediate",
+      "track": "ai",
+      "feature": "site",
+      "status": "open"
+    },
+    {
+      "id": "QA-098",
+      "title": "Motion polish for demo results",
+      "body": "Results currently fade in as a block. Stagger list items, animate the score count-up and keep everything subtle and disabled under reduced motion.\n\n**Acceptance criteria**\n- Stagger capped so long lists don't take seconds\n- Score counts up over under 600 ms\n- No animation with prefers-reduced-motion",
+      "level": "intermediate",
+      "track": "design",
+      "feature": "site",
+      "status": "open"
+    },
+    {
+      "id": "QA-099",
+      "title": "Stateful API workflow tests",
+      "body": "Single-request checks miss bugs that only appear across calls, such as creating a booking, updating it and reading it back. Add a small workflow runner where each step can capture values from a response and use them in the next request.\n\n**Acceptance criteria**\n- YAML or JSON workflow format with captures like `{{booking.id}}`\n- Every step validates its response against a schema\n- Example workflow against a local fictional bookings server, run in tests",
+      "level": "advanced",
+      "track": "web",
+      "feature": "api",
+      "status": "open"
+    },
+    {
+      "id": "QA-100",
+      "title": "Core Web Vitals checks for single-page navigation",
+      "body": "Lab tools measure the first page load, but most time in a Next.js app is spent on client-side navigations. Measure INP and layout shift during scripted navigations in Playwright and compare them with the budget file.\n\n**Acceptance criteria**\n- Script drives three navigations in the example app and records INP and CLS\n- Results saved in the same JSON format as other benchmarks\n- Docs explain the limits of soft-navigation measurement",
+      "level": "advanced",
+      "track": "web",
+      "feature": "perf",
+      "status": "open"
+    }
+  ]
+}
