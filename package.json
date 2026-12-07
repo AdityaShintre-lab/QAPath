@@ -1,0 +1,15 @@
+{
+  "name": "qapath",
+  "version": "0.1.0",
+  "description": "A practical open testing toolkit: test case generation, API response validation, regex testing and accessibility audits.",
+  "type": "module",
+  "main": "qapath/index.js",
+  "exports": { ".": "./qapath/index.js" },
+  "files": ["qapath"],
+  "scripts": {
+    "test": "node --test",
+    "site": "cd site && npm run dev"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
