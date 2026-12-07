@@ -17,7 +17,7 @@ Most teams know they should test more, but the starting work is slow and repetit
 | **Test case generator** | Paste a user story with acceptance criteria (bullets or Given/When/Then). Get happy-path, negative, boundary, security and accessibility cases, plus a Playwright spec skeleton. |
 | **API response validator** | Validate a JSON response against a JSON Schema (types, required, enums, ranges, lengths, patterns, formats, `additionalProperties`, `$ref`, `anyOf`/`oneOf`) with readable errors and JSON paths. Infer a starter schema from an example response. |
 | **Regex tester** | Live highlighting, match table with named and numbered groups, presets, and friendly error messages for broken patterns. |
-| **a11y snippet audit** | Twelve rules mapped to WCAG 2.2 (alt text, labels, button and link names, heading order, `lang`, keyboard reachability and more), scored with fixes and line numbers. |
+| **a11y snippet audit** | Thirteen rules mapped to WCAG 2.2 (alt text, labels, button and link names, heading order, `lang`, keyboard reachability and more), scored with fixes and line numbers. |
 
 Every sample on the site is fictional.
 
