@@ -97,6 +97,7 @@ export const RULES = [
   { id: "positive-tabindex", wcag: "2.4.3", severity: "moderate", check: (all) => all.filter((e) => +e.attrs.tabindex > 0).map((e) => [e, `tabindex="${e.attrs.tabindex}" changes the natural focus order`, 'Use tabindex="0" or reorder the DOM']) },
   { id: "click-div", wcag: "2.1.1", severity: "serious", check: (all) => all.filter((e) => ["div", "span"].includes(e.tag) && "onclick" in e.attrs && !e.attrs.role && !("tabindex" in e.attrs)).map((e) => [e, `<${e.tag}> has a click handler but cannot be reached by keyboard`, "Use a <button>, or add role, tabindex and key handlers"]) },
   { id: "duplicate-id", wcag: "4.1.1", severity: "minor", check: (all) => { const seen = new Map(); const out = []; for (const e of all) { const id = e.attrs.id; if (!id) continue; if (seen.has(id)) out.push([e, `id "${id}" is used more than once`, "Make each id unique so labels and ARIA references resolve"]); seen.set(id, true); } return out; } },
+  { id: "frame-title", wcag: "4.1.2", severity: "serious", check: (all) => all.filter((e) => e.tag === "iframe" && !e.attrs.title?.trim()).map((e) => [e, "Iframe has no title", "Add a title describing the iframe content"]) },
   { id: "autoplay-media", wcag: "1.4.2", severity: "moderate", check: (all) => all.filter((e) => ["video", "audio"].includes(e.tag) && "autoplay" in e.attrs && !("muted" in e.attrs)).map((e) => [e, "Media autoplays with sound", "Add muted, or let the user start playback"]) },
 ];
 
